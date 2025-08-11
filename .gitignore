@@ -1,0 +1,28 @@
+# Python / Django
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.dist/
+.build/
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Entorno
+.venv/
+.env
+.env.*
+
+# Django static/media
+staticfiles/
+media/
+
+# VS Code
+.vscode/
+
+# Misc
+.DS_Store
+Thumbs.db

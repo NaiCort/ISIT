@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Mis cursos | ISIT{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">Mis cursos</h1>
+  {% if enrollments %}
+    <div class="list-group">
+      {% for e in enrollments %}
+        <a class="list-group-item list-group-item-action" href="{{ e.course.get_absolute_url }}">
+          <div class="d-flex w-100 justify-content-between">
+            <h2 class="h6 mb-1">{{ e.course.title }}</h2>
+            <small class="text-muted">{{ e.get_status_display }}</small>
+          </div>
+          <div class="progress mt-2" role="progressbar" aria-valuenow="{{ e.progress_pct }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: {{ e.progress_pct }}%;">{{ e.progress_pct }}%</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">Aún no estás inscrito en ningún curso.</div>
+  {% endif %}
+{% endblock %}

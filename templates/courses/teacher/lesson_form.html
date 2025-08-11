@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if mode == 'create' %}Nueva lección{% else %}Editar lección{% endif %} | ISIT
+{% endblock %}
+
+{% block content %}
+<h1 class="h5 mb-3">
+  {% if mode == 'create' %}Nueva lección{% else %}Editar lección{% endif %}
+</h1>
+
+<p class="text-muted mb-2">Curso: <strong>{{ course.title }}</strong></p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'courses:course_edit' course.slug %}">Volver</a>
+  </div>
+</form>
+
+{% if lesson %}
+  <hr>
+  <h2 class="h6">Adjuntos de la lección</h2>
+
+  {% if lesson.attachments.all %}
+    <ul class="list-group mb-3">
+      {% for a in lesson.attachments.all %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ a.display_name|default:a.file.name }}</span>
+          <form method="post" action="{% url 'courses:attachment_delete' course.slug lesson.id a.id %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-light">Aún no hay adjuntos.</div>
+  {% endif %}
+
+  <a class="btn btn-outline-success btn-sm" href="{% url 'courses:attachment_add' course.slug lesson.id %}">Subir nuevo adjunto</a>
+{% endif %}
+{% endblock %}
+

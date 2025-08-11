@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} | {{ course.title }} | ISIT{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 class="h4 mb-1">{{ lesson.title }}</h1>
+    <small class="text-muted">Curso: <a href="{{ course.get_absolute_url }}">{{ course.title }}</a></small>
+  </div>
+  <div>
+    {% if user_enrollment %}
+      {% if is_completed %}
+        <form method="post" action="{% url 'learning:mark_undone' lesson.id %}">
+          {% csrf_token %}
+          <button class="btn btn-outline-secondary btn-sm">Desmarcar</button>
+        </form>
+      {% else %}
+        <form method="post" action="{% url 'learning:mark_done' lesson.id %}">
+          {% csrf_token %}
+          <button class="btn btn-primary btn-sm">Marcar completada</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <a class="btn btn-outline-primary btn-sm" href="{{ course.get_absolute_url }}">Inscríbete para marcar progreso</a>
+    {% endif %}
+  </div>
+</div>
+
+<hr>
+
+{% if embed_url %}
+  <div class="ratio ratio-16x9 mb-3">
+    <iframe src="{{ embed_url }}" title="{{ lesson.title }}" allowfullscreen></iframe>
+  </div>
+{% elif lesson.video_url %}
+  <p><a href="{{ lesson.video_url }}" target="_blank" rel="noopener">Ver video</a></p>
+{% endif %}
+
+{% if lesson.content %}
+  <div class="mb-3">{{ lesson.content|linebreaks }}</div>
+{% endif %}
+
+<h2 class="h6 mt-4">Material descargable</h2>
+{% if lesson.attachments.all %}
+  <ul class="list-group">
+    {% for a in lesson.attachments.all %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>{{ a.display_name|default:a.file.name }}</span>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ a.file.url }}" download>Descargar</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="alert alert-light">No hay archivos adjuntos.</div>
+{% endif %}
+{% endblock %}

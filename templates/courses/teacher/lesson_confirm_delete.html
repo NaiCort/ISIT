@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Eliminar lección | ISIT{% endblock %}
+{% block content %}
+<h1 class="h5">Eliminar lección</h1>
+<p>¿Eliminar la lección <strong>{{ lesson.title }}</strong> del curso <strong>{{ course.title }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Sí, eliminar</button>
+  <a class="btn btn-outline-secondary" href="{% url 'courses:course_edit' course.slug %}">Cancelar</a>
+</form>
+{% endblock %}

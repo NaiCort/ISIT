@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Catálogo | ISIT{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-4">Catálogo de cursos</h1>
+  {% if courses %}
+    <div class="row g-3">
+      {% for c in courses %}
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="h5 card-title mb-1">{{ c.title }}</h2>
+              <p class="text-muted small mb-2">Docente: {{ c.teacher.get_full_name|default:c.teacher.username }}</p>
+              <p class="card-text">{{ c.description|truncatewords:25 }}</p>
+              <a class="btn btn-sm btn-primary" href="{{ c.get_absolute_url }}">Ver curso</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">Aún no hay cursos publicados.</div>
+  {% endif %}
+{% endblock %}

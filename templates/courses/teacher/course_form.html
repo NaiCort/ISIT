@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if mode == 'create' %}Nuevo curso{% else %}Editar curso{% endif %} | ISIT
+{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">
+  {% if mode == 'create' %}Nuevo curso{% else %}Editar curso{% endif %}
+</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'courses:teacher_dashboard' %}">Cancelar</a>
+    {% if course %}
+      <a class="btn btn-outline-success" href="{% url 'courses:lesson_create' course.slug %}">Añadir lección</a>
+    {% endif %}
+  </div>
+</form>
+
+{% if course %}
+  <hr>
+  <h2 class="h6">Lecciones</h2>
+  {% if course.lessons.all %}
+    <ul class="list-group">
+      {% for l in course.lessons.all %}
+        <li class="list-group-item d-flex justify-content-between">
+          <div>
+            <strong>#{{ l.order }}</strong> — {{ l.title }}
+            {% if not l.is_published %}
+              <span class="badge bg-secondary ms-2">No publicada</span>
+            {% endif %}
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'courses:lesson_edit' course.slug l.id %}">Editar</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'courses:lesson_delete' course.slug l.id %}">Eliminar</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-light">Aún no hay lecciones.</div>
+  {% endif %}
+{% endif %}
+{% endblock %}
